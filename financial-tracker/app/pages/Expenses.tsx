@@ -34,9 +34,9 @@ const PRESET_CATEGORIES: ExpenseCategory[] = [
     { id: '2', name: 'Transport', icon: 'bus' as ValidIconName, color: '#4ECDC4', isPreset: true, expenses: [] },
     { id: '3', name: 'Entertainment', icon: 'musical-notes' as ValidIconName, color: '#FF9F43', isPreset: true, expenses: [] },
     { id: '4', name: 'Groceries', icon: 'basket' as ValidIconName, color: '#6C5CE7', isPreset: true, expenses: [] },
-    { id: '5', name: 'Rent', icon: 'key' as ValidIconName, color: '#00B894', isPreset: true, expenses: [] },
+    { id: '5', name: 'Rent', icon: 'key' as ValidIconName, color: '#6558F5', isPreset: true, expenses: [] },
     { id: '6', name: 'Gifts', icon: 'gift' as ValidIconName, color: '#E84393', isPreset: true, expenses: [] },
-    { id: '7', name: 'Income', icon: 'cash' as ValidIconName, color: '#00D09E', isPreset: true, expenses: [] },
+    { id: '7', name: 'Income', icon: 'cash' as ValidIconName, color: '#6558F5', isPreset: true, expenses: [] },
     { id: '8', name: 'Goals', icon: 'trending-up' as ValidIconName, color: '#0984E3', isPreset: true, expenses: [] },
 ];
 
@@ -112,7 +112,7 @@ export default function CategoriesScreen() {
                                     style={[styles.itemContainer, styles.addButton]}
                                     onPress={handleAddCategory}
                                 >
-                                    <Ionicons name="add-outline" size={30} color="#052224" />
+                                    <Ionicons name="add-outline" size={30} color="#1B2333" />
                                     <Text style={styles.moreButtonText}>Add Category</Text>
                                 </TouchableOpacity>
                             );
@@ -189,7 +189,7 @@ export default function CategoriesScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
     },
     header: {
         paddingHorizontal: 20,
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     },
     contentSheet: {
         flex: 1,
-        backgroundColor: '#F0FAF8',
+        backgroundColor: '#F5F6FA',
         borderTopLeftRadius: 30,
         borderTopRightRadius: 30,
         paddingHorizontal: 20,
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
         marginTop: 8,
         fontSize: 14,
         fontWeight: '500',
-        color: '#052224',
+        color: '#1B2333',
     },
     editContainer: {
         padding: 10,

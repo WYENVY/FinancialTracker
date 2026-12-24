@@ -14,6 +14,7 @@ export default function SignIn() {
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSignIn = async () => {
     try {
@@ -85,17 +86,29 @@ export default function SignIn() {
                 placeholderTextColor="#999"
                 onChangeText={setUsername}
                 autoCapitalize="none"
+                autoCorrect={false}
                 value={username}
+                editable={!isLoading}
             />
 
-            <TextInput
-                style={styles.input}
-                placeholder="Password"
-                placeholderTextColor="#999"
-                onChangeText={setPassword}
-                secureTextEntry
-                value={password}
-            />
+            <View style={styles.passwordWrap}>
+              <TextInput
+                  style={styles.passwordInput}
+                  placeholder="Password"
+                  placeholderTextColor="#999"
+                  onChangeText={setPassword}
+                  secureTextEntry={!showPassword}
+                  value={password}
+                  editable={!isLoading}
+              />
+              <TouchableOpacity
+                  style={styles.passwordToggle}
+                  onPress={() => setShowPassword(value => !value)}
+                  accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+              >
+                <Text style={styles.passwordToggleText}>{showPassword ? 'Hide' : 'Show'}</Text>
+              </TouchableOpacity>
+            </View>
 
             <TouchableOpacity
                 style={styles.signInButton}
@@ -129,7 +142,7 @@ export default function SignIn() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#00D09E',
+    backgroundColor: '#6558F5',
   },
   header: {
     padding: 20,
@@ -142,7 +155,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#F1FFF3',
+    backgroundColor: '#F5F6FA',
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
     paddingTop: 30,
@@ -153,17 +166,17 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#052224',
+    color: '#1B2333',
   },
   welcomeText: {
     fontSize: 18,
-    color: '#052224',
+    color: '#1B2333',
     marginTop: 10,
   },
   loginTitle: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#052224',
+    color: '#1B2333',
     marginBottom: 30,
     textAlign: 'center',
   },
@@ -176,10 +189,36 @@ const styles = StyleSheet.create({
     marginBottom: 15,
     paddingHorizontal: 15,
     fontSize: 16,
-    color: '#052224',
+    color: '#1B2333',
+  },
+  passwordWrap: {
+    height: 50,
+    backgroundColor: 'white',
+    borderColor: '#ddd',
+    borderWidth: 1,
+    borderRadius: 10,
+    marginBottom: 15,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  passwordInput: {
+    flex: 1,
+    height: '100%',
+    paddingHorizontal: 15,
+    fontSize: 16,
+    color: '#1B2333',
+  },
+  passwordToggle: {
+    height: '100%',
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+  },
+  passwordToggleText: {
+    color: '#5146D8',
+    fontWeight: '700',
   },
   signInButton: {
-    backgroundColor: '#00D09E',
+    backgroundColor: '#6558F5',
     height: 50,
     borderRadius: 10,
     justifyContent: 'center',

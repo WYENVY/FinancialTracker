@@ -99,7 +99,7 @@ export default function ForgotPassword() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#00D09E',
+    backgroundColor: '#6558F5',
   },
   header: {
     padding: 20,
@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#F1FFF3',
+    backgroundColor: '#F5F6FA',
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
     paddingTop: 30,
@@ -123,17 +123,17 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#052224',
+    color: '#1B2333',
   },
   welcomeText: {
     fontSize: 18,
-    color: '#052224',
+    color: '#1B2333',
     marginTop: 10,
   },
   loginTitle: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#052224',
+    color: '#1B2333',
     marginBottom: 30,
     textAlign: 'center',
   },
@@ -146,10 +146,10 @@ const styles = StyleSheet.create({
     marginBottom: 15,
     paddingHorizontal: 15,
     fontSize: 16,
-    color: '#052224',
+    color: '#1B2333',
   },
   resetButton: {
-    backgroundColor: '#00D09E',
+    backgroundColor: '#6558F5',
     height: 50,
     borderRadius: 10,
     justifyContent: 'center',
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   successText: {
-    color: '#00D09E',
+    color: '#6558F5',
     textAlign: 'center',
     marginBottom: 15,
     fontSize: 14,

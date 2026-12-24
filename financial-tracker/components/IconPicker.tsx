@@ -54,6 +54,6 @@ const styles = StyleSheet.create({
         height: 50,
     },
     selectedIcon: {
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
     }
 });

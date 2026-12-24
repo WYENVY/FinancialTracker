@@ -1,6 +1,7 @@
-import { collection, collectionGroup, getFirestore, onSnapshot, query } from 'firebase/firestore';
+import { collectionGroup, deleteDoc, doc, getFirestore, onSnapshot, updateDoc } from 'firebase/firestore';
 import React, { useEffect, useState } from 'react';
-import { FlatList, ScrollView, StyleSheet, Text, TouchableOpacity, View, Dimensions } from 'react-native';
+import { Alert, FlatList, Modal, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Dimensions } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { auth } from '../fireconfig';
 
 type Transaction = {
@@ -9,6 +10,8 @@ type Transaction = {
     description: string;
     date: Date;
     category?: string;
+    path: string;
+    notes?: string;
 };
 
 type TimeRange = 'day' | 'week' | 'month' | 'year' | 'all';
@@ -23,6 +26,13 @@ export default function TransactionHistoryScreen() {
     const [totalBalance, setTotalBalance] = useState<number>(0);
     const [totalIncome, setTotalIncome] = useState<number>(0);
     const [totalExpense, setTotalExpense] = useState<number>(0);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
+    const [editTitle, setEditTitle] = useState('');
+    const [editNotes, setEditNotes] = useState('');
+    const [editAmount, setEditAmount] = useState('');
+    const [editDate, setEditDate] = useState('');
+    const [savingEdit, setSavingEdit] = useState(false);
 
     const [transactionsByMonth, setTransactionsByMonth] = useState<{[key: string]: Transaction[]}>({});
 
@@ -34,14 +44,14 @@ export default function TransactionHistoryScreen() {
         const expensesRef = collectionGroup(db, 'expenses');
 
         const unsubscribe = onSnapshot(expensesRef, (snapshot) => {
-            const now = new Date();
             const fetchedTransactions: Transaction[] = [];
 
             let income = 0;
             let expense = 0;
 
             snapshot.forEach((doc) => {
-                if (!doc.ref.path.includes(user.uid)) return;
+                const pathParts = doc.ref.path.split('/');
+                if (pathParts[0] !== 'usernames' || pathParts[1] !== user.uid) return;
 
                 const data = doc.data();
                 const amount = parseFloat(data.amount);
@@ -57,7 +67,9 @@ export default function TransactionHistoryScreen() {
                         amount: finalAmount,
                         date,
                         description,
-                        category: data.category,
+                        category: data.category || pathParts[pathParts.indexOf('categories') + 1],
+                        path: doc.ref.path,
+                        notes: data.description || '',
                     };
 
                     fetchedTransactions.push(transaction);
@@ -104,7 +116,8 @@ export default function TransactionHistoryScreen() {
     const filterTransactions = (
         allTransactions: Transaction[] = transactions,
         timeRange: TimeRange = selectedTimeRange,
-        type: TransactionType = selectedType
+        type: TransactionType = selectedType,
+        searchOverride?: string
     ) => {
         const now = new Date();
         const timeFiltered = allTransactions.filter(transaction => {
@@ -129,7 +142,7 @@ export default function TransactionHistoryScreen() {
             }
         });
 
-        return timeFiltered.filter(transaction => {
+        const typeFiltered = timeFiltered.filter(transaction => {
             switch (type) {
                 case 'income':
                     return transaction.amount > 0;
@@ -140,6 +153,12 @@ export default function TransactionHistoryScreen() {
                     return true;
             }
         });
+        const query = (searchOverride ?? searchQuery).trim().toLowerCase();
+        if (!query) return typeFiltered;
+        return typeFiltered.filter(transaction =>
+            transaction.description.toLowerCase().includes(query) ||
+            (transaction.category?.toLowerCase().includes(query) ?? false)
+        );
     };
 
     const handleTimeRangeChange = (range: TimeRange) => {
@@ -156,6 +175,73 @@ export default function TransactionHistoryScreen() {
         setFilteredTransactions(filtered);
         calculateTotals(filtered);
         groupTransactionsByMonth(filtered);
+    };
+
+    const handleSearchChange = (text: string) => {
+        setSearchQuery(text);
+        const filtered = filterTransactions(transactions, selectedTimeRange, selectedType, text);
+        setFilteredTransactions(filtered);
+        calculateTotals(filtered);
+        groupTransactionsByMonth(filtered);
+    };
+
+    const handleDelete = (transaction: Transaction) => {
+        Alert.alert(
+            'Delete transaction?',
+            `Remove "${transaction.description}"?`,
+            [
+                { text: 'Cancel', style: 'cancel' },
+                {
+                    text: 'Delete',
+                    style: 'destructive',
+                    onPress: async () => {
+                        try {
+                            await deleteDoc(doc(getFirestore(), transaction.path));
+                        } catch (error) {
+                            console.error('Error deleting transaction:', error);
+                            Alert.alert('Error', 'Could not delete this transaction.');
+                        }
+                    },
+                },
+            ]
+        );
+    };
+
+    const startEditing = (transaction: Transaction) => {
+        setEditingTransaction(transaction);
+        setEditTitle(transaction.description);
+        setEditNotes(transaction.notes || '');
+        setEditAmount(Math.abs(transaction.amount).toFixed(2));
+        const year = transaction.date.getFullYear();
+        const month = String(transaction.date.getMonth() + 1).padStart(2, '0');
+        const day = String(transaction.date.getDate()).padStart(2, '0');
+        setEditDate(`${year}-${month}-${day}`);
+    };
+
+    const saveEdit = async () => {
+        if (!editingTransaction) return;
+        const amount = Number(editAmount);
+        const date = new Date(`${editDate}T12:00:00`);
+        if (!editTitle.trim() || !Number.isFinite(amount) || amount <= 0 || Number.isNaN(date.getTime())) {
+            Alert.alert('Check transaction details', 'Enter a title, a positive amount, and a valid date.');
+            return;
+        }
+
+        setSavingEdit(true);
+        try {
+            await updateDoc(doc(getFirestore(), editingTransaction.path), {
+                title: editTitle.trim(),
+                description: editNotes.trim(),
+                amount,
+                date: date.toISOString(),
+            });
+            setEditingTransaction(null);
+        } catch (error) {
+            console.error('Error updating transaction:', error);
+            Alert.alert('Unable to save', 'The transaction could not be updated. Please try again.');
+        } finally {
+            setSavingEdit(false);
+        }
     };
 
     const groupTransactionsByMonth = (filteredList: Transaction[]) => {
@@ -203,6 +289,22 @@ export default function TransactionHistoryScreen() {
                     ]}>
                         {isIncome ? '+' : '-'}{formatCurrency(item.amount)}
                     </Text>
+                    <View style={styles.transactionActions}>
+                        <TouchableOpacity
+                            style={styles.actionButton}
+                            onPress={() => startEditing(item)}
+                            accessibilityLabel={`Edit ${item.description}`}
+                        >
+                            <Ionicons name="create-outline" size={17} color="#5146D8" />
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                            style={styles.actionButton}
+                            onPress={() => handleDelete(item)}
+                            accessibilityLabel={`Delete ${item.description}`}
+                        >
+                            <Ionicons name="trash-outline" size={17} color="#B86470" />
+                        </TouchableOpacity>
+                    </View>
                 </View>
             </View>
         );
@@ -220,7 +322,7 @@ export default function TransactionHistoryScreen() {
                 <Text style={styles.title}>History</Text>
 
                 <View style={styles.balanceContainer}>
-                    <Text style={styles.balanceLabel}>Total Balance</Text>
+                    <Text style={styles.balanceLabel}>All-time balance</Text>
                     <Text style={styles.balanceAmount}>${totalBalance.toFixed(2)}</Text>
                 </View>
 
@@ -251,6 +353,22 @@ export default function TransactionHistoryScreen() {
 
             <View style={styles.whiteSheet}>
                 <View style={styles.contentPadding}>
+                    <View style={styles.searchContainer}>
+                        <Ionicons name="search-outline" size={19} color="#667085" />
+                        <TextInput
+                            style={styles.searchInput}
+                            value={searchQuery}
+                            onChangeText={handleSearchChange}
+                            placeholder="Search transactions"
+                            placeholderTextColor="#667085"
+                            autoCorrect={false}
+                        />
+                        {searchQuery.length > 0 && (
+                            <TouchableOpacity onPress={() => handleSearchChange('')}>
+                                <Ionicons name="close-circle" size={18} color="#667085" />
+                            </TouchableOpacity>
+                        )}
+                    </View>
                     <View style={styles.timeRangeSelector}>
                         <TouchableOpacity
                             style={[
@@ -343,6 +461,64 @@ export default function TransactionHistoryScreen() {
                     </ScrollView>
                 </View>
             </View>
+            <Modal
+                visible={editingTransaction !== null}
+                transparent
+                animationType="slide"
+                onRequestClose={() => setEditingTransaction(null)}
+            >
+                <View style={styles.modalBackdrop}>
+                    <View style={styles.editModal}>
+                        <View style={styles.modalHeader}>
+                            <Text style={styles.modalTitle}>Edit transaction</Text>
+                            <TouchableOpacity onPress={() => setEditingTransaction(null)} accessibilityLabel="Close edit transaction form">
+                                <Ionicons name="close" size={23} color="#667085" />
+                            </TouchableOpacity>
+                        </View>
+                        <Text style={styles.editLabel}>Title</Text>
+                        <TextInput
+                            style={styles.editInput}
+                            value={editTitle}
+                            onChangeText={setEditTitle}
+                            placeholder="Transaction title"
+                            accessibilityLabel="Transaction title"
+                        />
+                        <Text style={styles.editLabel}>Amount</Text>
+                        <TextInput
+                            style={styles.editInput}
+                            value={editAmount}
+                            onChangeText={setEditAmount}
+                            keyboardType="decimal-pad"
+                            placeholder="0.00"
+                            accessibilityLabel="Transaction amount"
+                        />
+                        <Text style={styles.editLabel}>Date</Text>
+                        <TextInput
+                            style={styles.editInput}
+                            value={editDate}
+                            onChangeText={setEditDate}
+                            placeholder="YYYY-MM-DD"
+                            accessibilityLabel="Transaction date, year month day"
+                        />
+                        <Text style={styles.editLabel}>Note (optional)</Text>
+                        <TextInput
+                            style={[styles.editInput, styles.noteInput]}
+                            value={editNotes}
+                            onChangeText={setEditNotes}
+                            placeholder="Add a note"
+                            multiline
+                            accessibilityLabel="Transaction note"
+                        />
+                        <TouchableOpacity
+                            style={[styles.saveButton, savingEdit && styles.saveButtonDisabled]}
+                            onPress={saveEdit}
+                            disabled={savingEdit}
+                        >
+                            <Text style={styles.saveButtonText}>{savingEdit ? 'Saving…' : 'Save changes'}</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            </Modal>
         </View>
     );
 }
@@ -351,7 +527,7 @@ const { height } = Dimensions.get('window');
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
     },
     header: {
         padding: 20,
@@ -363,7 +539,7 @@ const styles = StyleSheet.create({
         bottom: 0,
         left: 0,
         right: 0,
-        backgroundColor: '#F1FFF3',
+        backgroundColor: '#F5F6FA',
         borderTopLeftRadius: 30,
         borderTopRightRadius: 30,
     },
@@ -371,14 +547,32 @@ const styles = StyleSheet.create({
         padding: 20,
         flex: 1,
     },
+    searchContainer: {
+        height: 44,
+        borderRadius: 12,
+        backgroundColor: '#FFFFFF',
+        borderWidth: 1,
+        borderColor: '#E3EEE8',
+        paddingHorizontal: 12,
+        marginBottom: 10,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+    },
+    searchInput: {
+        flex: 1,
+        height: '100%',
+        color: '#1B2333',
+        fontSize: 14,
+    },
     title: {
         fontSize: 32,
         fontWeight: 'bold',
-        color: '#052224',
+        color: '#1B2333',
         marginBottom: 20,
     },
     balanceContainer: {
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
         borderRadius: 16,
         paddingVertical: 20,
         paddingHorizontal: 20,
@@ -391,7 +585,7 @@ const styles = StyleSheet.create({
         elevation: 4,
     },
     balanceLabel: {
-        color: '#052224',
+        color: '#1B2333',
         fontSize: 16,
         fontWeight: '500',
         marginBottom: 8,
@@ -407,30 +601,30 @@ const styles = StyleSheet.create({
         marginBottom: 20,
     },
     statsCard: {
-        backgroundColor: '#DFF7E2',
+        backgroundColor: '#ECEBFF',
         borderRadius: 12,
         padding: 16,
         width: '48%',
         alignItems: 'center',
         borderWidth: 2,
-        borderColor: '#DFF7E2',
+        borderColor: '#ECEBFF',
     },
     selectedCard: {
-        borderColor: '#052224',
+        borderColor: '#1B2333',
     },
     statsLabel: {
-        color: '#052224',
+        color: '#1B2333',
         fontSize: 16,
         marginBottom: 8,
         fontWeight: '500',
     },
     incomeAmount: {
-        color: '#00D09E',
+        color: '#6558F5',
         fontSize: 20,
         fontWeight: 'bold',
     },
     expenseAmount: {
-        color: '#304FFE',
+        color: '#6558F5',
         fontSize: 20,
         fontWeight: 'bold',
     },
@@ -438,7 +632,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         marginBottom: 20,
-        backgroundColor: '#DFF7E2',
+        backgroundColor: '#ECEBFF',
         borderRadius: 20,
         padding: 6,
     },
@@ -449,10 +643,10 @@ const styles = StyleSheet.create({
         borderRadius: 16,
     },
     selectedTimeRange: {
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
     },
     timeRangeText: {
-        color: '#052224',
+        color: '#1B2333',
         fontSize: 14,
         fontWeight: '500',
     },
@@ -468,19 +662,19 @@ const styles = StyleSheet.create({
         marginBottom: 16,
     },
     monthHeader: {
-        backgroundColor: '#DFF7E2',
+        backgroundColor: '#ECEBFF',
         paddingVertical: 12,
         paddingHorizontal: 16,
         borderRadius: 12,
         marginBottom: 8,
     },
     monthTitle: {
-        color: '#052224',
+        color: '#1B2333',
         fontSize: 18,
         fontWeight: 'bold',
     },
     transactionItem: {
-        backgroundColor: '#F1FFF3',
+        backgroundColor: '#F5F6FA',
         borderRadius: 12,
         padding: 16,
         marginBottom: 8,
@@ -499,8 +693,62 @@ const styles = StyleSheet.create({
         alignItems: 'flex-end',
         justifyContent: 'center',
     },
+    transactionActions: {
+        flexDirection: 'row',
+        gap: 6,
+        marginTop: 7,
+    },
+    actionButton: {
+        width: 28,
+        height: 28,
+        borderRadius: 14,
+        backgroundColor: '#ECEBFF',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    modalBackdrop: {
+        flex: 1,
+        justifyContent: 'flex-end',
+        backgroundColor: 'rgba(27,35,51,0.42)',
+    },
+    editModal: {
+        backgroundColor: '#FFFFFF',
+        borderTopLeftRadius: 24,
+        borderTopRightRadius: 24,
+        padding: 22,
+        paddingBottom: 34,
+    },
+    modalHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: 16,
+    },
+    modalTitle: { color: '#1B2333', fontSize: 20, fontWeight: '800' },
+    editLabel: { color: '#344054', fontSize: 12, fontWeight: '700', marginBottom: 6 },
+    editInput: {
+        height: 44,
+        borderRadius: 10,
+        borderWidth: 1,
+        borderColor: '#D8DDE7',
+        paddingHorizontal: 12,
+        color: '#1B2333',
+        marginBottom: 12,
+        backgroundColor: '#FFFFFF',
+    },
+    noteInput: { height: 64, paddingTop: 10, textAlignVertical: 'top' },
+    saveButton: {
+        height: 48,
+        borderRadius: 13,
+        backgroundColor: '#6558F5',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: 2,
+    },
+    saveButtonDisabled: { opacity: 0.6 },
+    saveButtonText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
     transactionDescription: {
-        color: '#052224',
+        color: '#1B2333',
         fontSize: 16,
         fontWeight: 'bold',
         marginBottom: 4,
@@ -519,10 +767,10 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
     },
     incomeText: {
-        color: '#00D09E',
+        color: '#6558F5',
     },
     expenseText: {
-        color: '#304FFE',
+        color: '#6558F5',
     },
     emptyText: {
         color: '#6B6B6B',

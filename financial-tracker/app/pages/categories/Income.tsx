@@ -61,7 +61,7 @@ export default function IncomeScreen() {
                 ListHeaderComponent={
                     <>
                         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-                            <Ionicons name="arrow-back" size={24} color="#052224" />
+                            <Ionicons name="arrow-back" size={24} color="#1B2333" />
                             <Text style={styles.backText}>Back</Text>
                         </TouchableOpacity>
 
@@ -102,11 +102,11 @@ export default function IncomeScreen() {
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: '#F0FAF8' },
+    container: { flex: 1, backgroundColor: '#F5F6FA' },
     scrollContent: { padding: 20, paddingBottom: 80 },
     backButton: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
-    backText: { marginLeft: 8, fontSize: 16, color: '#052224' },
-    title: { fontSize: 24, fontWeight: 'bold', color: '#052224', marginBottom: 20 },
+    backText: { marginLeft: 8, fontSize: 16, color: '#1B2333' },
+    title: { fontSize: 24, fontWeight: 'bold', color: '#1B2333', marginBottom: 20 },
     totalContainer: {
         backgroundColor: '#fff',
         padding: 15,
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     },
     totalLabel: {
         fontSize: 16,
-        color: '#052224',
+        color: '#1B2333',
         fontWeight: '500',
     },
     totalAmount: {
@@ -128,12 +128,12 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
     },
     positive: {
-        color: '#00D09E',
+        color: '#6558F5',
     },
     negative: {
         color: '#FF6B6B',
     },
-    sectionTitle: { fontSize: 20, fontWeight: 'bold', marginTop: 30, marginBottom: 10, color: '#052224' },
+    sectionTitle: { fontSize: 20, fontWeight: 'bold', marginTop: 30, marginBottom: 10, color: '#1B2333' },
     expenseItem: {
         backgroundColor: '#fff',
         padding: 12,
@@ -142,8 +142,8 @@ const styles = StyleSheet.create({
         borderColor: '#ddd',
         borderWidth: 1,
     },
-    expenseTitle: { fontSize: 16, fontWeight: 'bold', color: '#052224' },
-    expenseAmount: { fontSize: 14, color: '#00D09E' },
+    expenseTitle: { fontSize: 16, fontWeight: 'bold', color: '#1B2333' },
+    expenseAmount: { fontSize: 14, color: '#6558F5' },
     expenseDate: { fontSize: 12, color: '#555' },
     emptyText: { textAlign: 'center', marginTop: 10, color: '#888' },
 });

@@ -27,8 +27,13 @@ export default function DropdownMenu() {
 
     return (
         <View style={styles.container}>
-            <TouchableOpacity onPress={() => setVisible(!visible)} style={styles.bubbleButton}>
-                <Ionicons name="menu" size={24} color="#052224" />
+            <TouchableOpacity
+                onPress={() => setVisible(!visible)}
+                style={styles.bubbleButton}
+                accessibilityLabel="Open account menu"
+                accessibilityRole="button"
+            >
+                <Ionicons name="menu" size={24} color="#1B2333" />
             </TouchableOpacity>
 
             {visible && (
@@ -55,26 +60,28 @@ const styles = StyleSheet.create({
     menu: {
         position: 'absolute',
         right: 0,
-        top: 40,
-        backgroundColor: '#64748b',
-        borderRadius: 8,
-        paddingVertical: 8,
-        width: 150,
+        top: 38,
+        backgroundColor: '#FFFFFF',
+        borderRadius: 10,
+        paddingVertical: 4,
+        width: 124,
+        borderWidth: 1,
+        borderColor: '#E5ECE9',
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.25,
-        shadowRadius: 4,
-        elevation: 5,
+        shadowOpacity: 0.12,
+        shadowRadius: 8,
+        elevation: 4,
         zIndex: 100,
     },
     menuItem: {
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-        color: '#76c75f',
+        paddingHorizontal: 12,
+        paddingVertical: 8,
     },
     menuText: {
-        color: 'white',
-        fontSize: 16,
+        color: '#C2414D',
+        fontSize: 14,
+        fontWeight: '600',
     },
     bubbleButton: {
         backgroundColor: 'white',

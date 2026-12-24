@@ -42,7 +42,7 @@ export default function CustomCategoryExpensesScreen() {
 
 
     return (
-        <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 50, paddingBottom: 70, backgroundColor: '#F0FAF8' }}>
+        <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 50, paddingBottom: 70, backgroundColor: '#F5F6FA' }}>
             <Text style={styles.title}>{categoryName} Expenses</Text>
             <AddExpense categoryId={categoryId} />
             {expenses.map((item) => (
@@ -58,8 +58,8 @@ export default function CustomCategoryExpensesScreen() {
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: '#F0FAF8', padding: 16 },
-    title: { fontSize: 22, fontWeight: 'bold', marginBottom: 12, color: '#052224', textAlign: 'center' },
+    container: { flex: 1, backgroundColor: '#F5F6FA', padding: 16 },
+    title: { fontSize: 22, fontWeight: 'bold', marginBottom: 12, color: '#1B2333', textAlign: 'center' },
     card: {
         backgroundColor: '#fff',
         padding: 12,
