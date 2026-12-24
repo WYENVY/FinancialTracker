@@ -75,7 +75,7 @@ function ExpensesStack() {
                 component={AddCategoryScreen}
                 options={{
                     title: 'Add Category',
-                    headerStyle: { backgroundColor: '#00D09E' },
+                    headerStyle: { backgroundColor: '#6558F5' },
                     headerTintColor: '#fff'
                 }}
             />
@@ -86,7 +86,7 @@ function ExpensesStack() {
                     const categoryName = route?.params?.categoryName;
                     return {
                         title: categoryName ?? 'Category',
-                        headerStyle: { backgroundColor: '#00D09E' },
+                        headerStyle: { backgroundColor: '#6558F5' },
                         headerTintColor: '#fff',
                     };
                 }}
@@ -105,24 +105,23 @@ const getTabIcon = (routeName, focused) => {
         Analysis: 'stats-chart',
         Expenses: 'card',
         Transactions: 'cash',
-        Goals: 'trophy',
         Budgets: 'pie-chart'
     };
 
     return (
         <View style={{
-            backgroundColor: focused ? '#00D09E' : 'transparent',
-            width: 50,
-            height: 50,
-            borderRadius: 25,
+            backgroundColor: focused ? '#1B2333' : 'transparent',
+            width: 44,
+            height: 44,
+            borderRadius: 14,
             justifyContent: 'center',
             alignItems: 'center',
-            marginBottom: 4,
+            marginTop: 4,
         }}>
             <Ionicons
                 name={iconMap[routeName]}
-                size={28}
-                color={focused ? '#052224' : '#052224'}
+                size={23}
+                color={focused ? '#FFFFFF' : '#667085'}
             />
         </View>
     );
@@ -130,21 +129,22 @@ const getTabIcon = (routeName, focused) => {
 
 export default function HomeScreen() {
     return (
-        <View style={{ flex: 1, backgroundColor: '#00D09E' }}>
+        <View style={{ flex: 1, backgroundColor: '#6558F5' }}>
             <Tab.Navigator
                 screenOptions={({ route }) => ({
                     tabBarIcon: ({ focused }) => getTabIcon(route.name, focused),
                     tabBarLabel: '',
-                    tabBarActiveTintColor: '#052224',
-                    tabBarInactiveTintColor: '#052224',
+                    tabBarAccessibilityLabel: `${route.name} tab`,
+                    tabBarActiveTintColor: '#1B2333',
+                    tabBarInactiveTintColor: '#1B2333',
                     tabBarStyle: {
-                        backgroundColor: '#DFF7E2',
+                        backgroundColor: '#FFFFFF',
                         borderTopWidth: 0,
                         paddingBottom: 8,
                         paddingTop: 8,
-                        height: 70,
-                        borderTopLeftRadius: 40,
-                        borderTopRightRadius: 40,
+                        height: 68,
+                        borderTopLeftRadius: 24,
+                        borderTopRightRadius: 24,
                         position: 'absolute',
                         left: 0,
                         right: 0,

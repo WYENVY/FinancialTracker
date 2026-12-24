@@ -75,7 +75,9 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
             console.error('Error calling AI API:', error);
             const errorMessage: Message = {
                 id: (Date.now() + 1).toString(),
-                text: 'Sorry, I encountered an error. Please try again later.',
+                text: error instanceof Error && error.message === 'OPENAI_API_KEY is not configured'
+                    ? 'The budget assistant is not configured yet. Add OPENAI_API_KEY to your app environment.'
+                    : 'Sorry, I encountered an error. Please try again later.',
                 isUser: false,
                 timestamp: new Date(),
             };
@@ -89,6 +91,9 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
     };
 
     const callAIAPI = async (message: string): Promise<string> => {
+        if (!apiKey) {
+            throw new Error('OPENAI_API_KEY is not configured');
+        }
         const response = await fetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
             headers: {
@@ -210,7 +215,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
     },
     header: {
         flexDirection: 'row',
@@ -218,12 +223,12 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         padding: 16,
         paddingTop: Platform.OS === 'ios' ? 50 : 30,
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
     },
     headerTitle: {
         fontSize: 22,
         fontWeight: 'bold',
-        color: '#052224',
+        color: '#1B2333',
     },
     headerButtons: {
         flexDirection: 'row',
@@ -249,7 +254,7 @@ const styles = StyleSheet.create({
         bottom: 0,
         left: 0,
         right: 0,
-        backgroundColor: '#F1FFF3',
+        backgroundColor: '#F5F6FA',
         borderTopLeftRadius: 30,
         borderTopRightRadius: 30,
         paddingBottom: 16,
@@ -270,7 +275,7 @@ const styles = StyleSheet.create({
     },
     userMessage: {
         alignSelf: 'flex-end',
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
     },
     botMessage: {
         alignSelf: 'flex-start',
@@ -286,7 +291,7 @@ const styles = StyleSheet.create({
         color: 'white',
     },
     botMessageText: {
-        color: '#052224',
+        color: '#1B2333',
     },
     timestamp: {
         fontSize: 10,
@@ -308,7 +313,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         borderRadius: 24,
         borderWidth: 1,
-        borderColor: '#00D09E',
+        borderColor: '#6558F5',
         paddingHorizontal: 16,
         paddingVertical: 10,
         marginBottom: 80,
@@ -316,7 +321,7 @@ const styles = StyleSheet.create({
     textInput: {
         flex: 1,
         fontSize: 16,
-        color: '#052224',
+        color: '#1B2333',
     },
     sendButton: {
         marginLeft: 12,
@@ -326,7 +331,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#ccc',
     },
     sendButtonActive: {
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
     },
     sendButtonText: {
         color: '#888',

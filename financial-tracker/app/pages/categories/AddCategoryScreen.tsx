@@ -84,7 +84,7 @@ export default function AddCategoryScreen() {
             <Text style={styles.heading}>Create New Category & Expense</Text>
 
             <View style={{ marginBottom: 12 }}>
-                <Text style={{ fontSize: 14, color: '#052224', marginBottom: 4 }}>
+                <Text style={{ fontSize: 14, color: '#1B2333', marginBottom: 4 }}>
                     Name <Text style={{ color: 'red' }}>*</Text>
                 </Text>
                 <TextInput
@@ -100,7 +100,7 @@ export default function AddCategoryScreen() {
             <View style={styles.separator} />
 
             <View style={{ marginBottom: 8 }}>
-                <Text style={{ fontSize: 14, color: '#052224', marginBottom: 4 }}>
+                <Text style={{ fontSize: 14, color: '#1B2333', marginBottom: 4 }}>
                     Date <Text style={{ color: 'red' }}>*</Text>
                 </Text>
                 <TouchableOpacity onPress={() => setShowPicker(true)} style={styles.input}>
@@ -124,7 +124,7 @@ export default function AddCategoryScreen() {
             )}
 
             <View style={{ marginBottom: 12 }}>
-                <Text style={{ fontSize: 14, color: '#052224', marginBottom: 4 }}>
+                <Text style={{ fontSize: 14, color: '#1B2333', marginBottom: 4 }}>
                     Title <Text style={{ color: 'red' }}>*</Text>
                 </Text>
                 <TextInput
@@ -135,7 +135,7 @@ export default function AddCategoryScreen() {
                 />
             </View>
             <View style={{ marginBottom: 12 }}>
-                <Text style={{ fontSize: 14, color: '#052224', marginBottom: 4 }}>
+                <Text style={{ fontSize: 14, color: '#1B2333', marginBottom: 4 }}>
                     Amount <Text style={{ color: 'red' }}>*</Text>
                 </Text>
                 <TextInput
@@ -161,11 +161,11 @@ export default function AddCategoryScreen() {
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, padding: 14, backgroundColor: '#F0FAF8' },
+    container: { flex: 1, padding: 14, backgroundColor: '#F5F6FA' },
     heading: {
         fontSize: 22,
         fontWeight: 'bold',
-        color: '#052224',
+        color: '#1B2333',
         textAlign: 'center',
         marginBottom: 20,
     },
@@ -183,14 +183,14 @@ const styles = StyleSheet.create({
         marginVertical: 10,
     },
     button: {
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
         padding: 15,
         borderRadius: 10,
         alignItems: 'center',
         marginTop: 10,
     },
     buttonText: {
-        color: '#052224',
+        color: '#1B2333',
         fontWeight: 'bold',
         fontSize: 16,
     },
