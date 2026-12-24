@@ -19,7 +19,7 @@ export default function CategoryItem({
                                      }: CategoryItemProps) {
     // Determine icon color based on preset status or other logic if needed
     // For simplicity, using a fixed color that works on the light blue background.
-    const iconColor = category.isPreset ? '#052224' : '#2980B9'; // Example: darker for preset
+    const iconColor = category.isPreset ? '#1B2333' : '#2980B9'; // Example: darker for preset
 
     return (
         <TouchableOpacity
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
         marginBottom: 8, // Space between icon and text
     },
     name: {
-        color: '#052224', // Darker text for readability on light blue
+        color: '#1B2333', // Darker text for readability on light blue
         fontSize: 13, // Adjust as needed
         fontWeight: '500',
         textAlign: 'center',

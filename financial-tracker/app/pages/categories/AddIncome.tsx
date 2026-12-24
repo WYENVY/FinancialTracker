@@ -6,7 +6,7 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore, collection, addDoc } from 'firebase/firestore';
 
 export default function AddIncome() {
-    const [date, setDate] = useState<Date | null>(null);
+    const [date, setDate] = useState<Date | null>(new Date());
     const [showPicker, setShowPicker] = useState(false);
     const [amount, setAmount] = useState('');
     const [title, setTitle] = useState('');
@@ -16,7 +16,7 @@ export default function AddIncome() {
     // validate amount
     const validateForm = () => {
         const amountRegex = /^\d+(\.\d{0,2})?$/;
-        if (!amountRegex.test(amount)) {
+        if (!amountRegex.test(amount) || Number(amount) <= 0) {
             setAmountError('Amount must be a valid number with up to 2 decimal places');
             return false;
         } else {
@@ -50,7 +50,7 @@ export default function AddIncome() {
             );
 
             Alert.alert('Success', 'Income added!');
-            setDate(null);
+            setDate(new Date());
             setAmount('');
             setTitle('');
             setDescription('');
@@ -65,7 +65,7 @@ export default function AddIncome() {
             <Text style={styles.heading}>Add Income</Text>
 
             <View style={{ marginBottom: 8 }}>
-                <Text style={{ fontSize: 14, color: '#052224', marginBottom: 4 }}>
+                <Text style={{ fontSize: 14, color: '#1B2333', marginBottom: 4 }}>
                     Date <Text style={{ color: 'red' }}>*</Text>
                 </Text>
                 <TouchableOpacity onPress={() => setShowPicker(true)} style={styles.input}>
@@ -88,7 +88,7 @@ export default function AddIncome() {
             )}
 
             <View style={{ marginBottom: 12 }}>
-                <Text style={{ fontSize: 14, color: '#052224', marginBottom: 4 }}>
+                <Text style={{ fontSize: 14, color: '#1B2333', marginBottom: 4 }}>
                     Amount <Text style={{ color: 'red' }}>*</Text>
                 </Text>
                 <TextInput
@@ -102,7 +102,7 @@ export default function AddIncome() {
             </View>
 
             <View style={{ marginBottom: 12 }}>
-                <Text style={{ fontSize: 14, color: '#052224', marginBottom: 4 }}>
+                <Text style={{ fontSize: 14, color: '#1B2333', marginBottom: 4 }}>
                     Title <Text style={{ color: 'red' }}>*</Text>
                 </Text>
                 <TextInput
@@ -129,7 +129,7 @@ export default function AddIncome() {
 
 const styles = StyleSheet.create({
     container: { marginBottom: 20 },
-    heading: { fontSize: 20, fontWeight: 'bold', marginBottom: 10, color: '#052224' },
+    heading: { fontSize: 20, fontWeight: 'bold', marginBottom: 10, color: '#1B2333' },
     input: {
         borderWidth: 1,
         borderColor: '#aaa',
@@ -139,14 +139,14 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
     },
     button: {
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
         padding: 15,
         borderRadius: 12,
         alignItems: 'center',
         marginTop: 10,
     },
     buttonText: {
-        color: '#052224',
+        color: '#1B2333',
         fontWeight: 'bold',
         fontSize: 16,
     },

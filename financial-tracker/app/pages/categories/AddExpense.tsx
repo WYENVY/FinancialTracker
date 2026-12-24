@@ -6,7 +6,7 @@ import { getFirestore, collection, addDoc } from 'firebase/firestore';
 import DateTimePicker from '@react-native-community/datetimepicker';
 
 export default function AddExpense({ categoryId }: { categoryId?: string }) {
-    const [date, setDate] = useState<Date | null>(null);
+    const [date, setDate] = useState<Date | null>(new Date());
     const [showPicker, setShowPicker] = useState(false);
     const [category, setCategory] = useState('');
     const [amount, setAmount] = useState('');
@@ -27,7 +27,7 @@ export default function AddExpense({ categoryId }: { categoryId?: string }) {
     // validate amount
     const validateForm = () => {
         const amountRegex = /^\d+(\.\d{0,2})?$/;
-        if (!amountRegex.test(amount)) {
+        if (!amountRegex.test(amount) || Number(amount) <= 0) {
             setAmountError('Amount must be a valid number with up to 2 decimal places');
             return false;
         } else {
@@ -67,7 +67,7 @@ export default function AddExpense({ categoryId }: { categoryId?: string }) {
             );
 
             Alert.alert('Success', 'Expense added!');
-            setDate(null);
+            setDate(new Date());
             setAmount('');
             setTitle('');
             setDescription('');
@@ -82,7 +82,7 @@ export default function AddExpense({ categoryId }: { categoryId?: string }) {
             <Text style={styles.heading}>Add Expense</Text>
 
             <View style={{ marginBottom: 8 }}>
-                <Text style={{ fontSize: 14, color: '#052224', marginBottom: 4 }}>
+                <Text style={{ fontSize: 14, color: '#1B2333', marginBottom: 4 }}>
                     Date <Text style={{ color: 'red' }}>*</Text>
                 </Text>
                 <TouchableOpacity onPress={() => setShowPicker(true)} style={styles.input}>
@@ -106,7 +106,7 @@ export default function AddExpense({ categoryId }: { categoryId?: string }) {
             )}
 
             <View style={{ marginBottom: 12 }}>
-                <Text style={{ fontSize: 14, color: '#052224', marginBottom: 4 }}>
+                <Text style={{ fontSize: 14, color: '#1B2333', marginBottom: 4 }}>
                     Amount <Text style={{ color: 'red' }}>*</Text>
                 </Text>
                 <TextInput
@@ -121,7 +121,7 @@ export default function AddExpense({ categoryId }: { categoryId?: string }) {
 
 
             <View style={{ marginBottom: 12 }}>
-                <Text style={{ fontSize: 14, color: '#052224', marginBottom: 4 }}>
+                <Text style={{ fontSize: 14, color: '#1B2333', marginBottom: 4 }}>
                     Title <Text style={{ color: 'red' }}>*</Text>
                 </Text>
                 <TextInput
@@ -150,14 +150,14 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         padding: 20,
-        backgroundColor: '#F0FAF8',
+        backgroundColor: '#F5F6FA',
     },
     heading: {
         fontSize: 24,
         fontWeight: 'bold',
         marginBottom: 20,
         alignSelf: 'center',
-        color: '#052224',
+        color: '#1B2333',
     },
     input: {
         borderWidth: 1,
@@ -168,14 +168,14 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
     },
     button: {
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
         padding: 15,
         borderRadius: 12,
         alignItems: 'center',
         marginTop: 10,
     },
     buttonText: {
-        color: '#052224',
+        color: '#1B2333',
         fontWeight: 'bold',
         fontSize: 16,
     },

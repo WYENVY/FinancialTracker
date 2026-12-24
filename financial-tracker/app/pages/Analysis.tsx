@@ -272,7 +272,7 @@ const AnalysisScreen = () => {
               margin: 0; 
               padding: 0; 
               height: 100%; 
-              background: #DFF7E2; 
+              background: #ECEBFF;
               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             }
             .chart-container { 
@@ -284,7 +284,7 @@ const AnalysisScreen = () => {
             canvas { 
               width: 100% !important; 
               height: 100% !important; 
-              background-color: #DFF7E2;
+              background-color: #ECEBFF;
             }
           </style>
         </head>
@@ -302,8 +302,8 @@ const AnalysisScreen = () => {
                   {
                     label: 'Income',
                     data: ${JSON.stringify(currentData.income)},
-                    backgroundColor: '#00D09E',
-                    borderColor: '#00B38C',
+                    backgroundColor: '#6558F5',
+                    borderColor: '#5146D8',
                     borderWidth: 1,
                     borderRadius: 4,
                     barThickness: 10
@@ -311,7 +311,7 @@ const AnalysisScreen = () => {
                   {
                     label: 'Expenses',
                     data: ${JSON.stringify(currentData.expenses)},
-                    backgroundColor: '#304FFE',
+                    backgroundColor: '#6558F5',
                     borderColor: '#1A237E',
                     borderWidth: 1,
                     borderRadius: 4,
@@ -406,8 +406,8 @@ const AnalysisScreen = () => {
                     values={periodLabels}
                     selectedIndex={timePeriod}
                     onChange={(event) => setTimePeriod(event.nativeEvent.selectedSegmentIndex)}
-                    tintColor="#00D09E"
-                    backgroundColor="#DFF7E2"
+                    tintColor="#6558F5"
+                    backgroundColor="#ECEBFF"
                     fontStyle={{ color: '#000', fontWeight: '600' }}
                     activeFontStyle={{ color: '#000', fontWeight: '600' }}
                 />
@@ -434,14 +434,14 @@ const AnalysisScreen = () => {
             <View style={styles.whiteSheet} />
             <View style={styles.summaryContainer}>
                 <View style={[styles.summaryCard, styles.incomeCard]}>
-                    <Feather name="arrow-up-right" size={16} color="#00D09E" />
+                    <Feather name="arrow-up-right" size={16} color="#6558F5" />
                     <Text style={styles.cardLabel}>Income</Text>
                     <Text style={styles.incomeValue}>${totalIncome.toLocaleString()}</Text>
                     <Text style={styles.periodText}>{displayPeriod}</Text>
                 </View>
 
                 <View style={[styles.summaryCard, styles.expenseCard]}>
-                    <Feather name="arrow-down-left" size={16} color="#304FFE" />
+                    <Feather name="arrow-down-left" size={16} color="#6558F5" />
                     <Text style={styles.cardLabel}>Expenses</Text>
                     <Text style={styles.expenseValue}>${Math.round(totalExpenses).toLocaleString()}</Text>
                     <Text style={styles.periodText}>{displayPeriod}</Text>
@@ -467,7 +467,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         padding: 16,
-        backgroundColor: '#00D09E'
+        backgroundColor: '#6558F5'
     },
     loadingContainer: {
         justifyContent: 'center',
@@ -480,14 +480,14 @@ const styles = StyleSheet.create({
         fontWeight: '500'
     },
     segmentedControlWrapper: {
-        backgroundColor: '#DFF7E2', // light green background behind entire control
+        backgroundColor: '#ECEBFF', // light green background behind entire control
         borderRadius: 20,
         padding: 6,
         marginBottom: 16,
         marginHorizontal: 16,
     },
     chartContainer: {
-        backgroundColor: '#DFF7E2',
+        backgroundColor: '#ECEBFF',
         borderRadius: 24,
         padding: 16,
         height: 320,
@@ -511,7 +511,7 @@ const styles = StyleSheet.create({
     noDataText: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: '#052224',
+        color: '#1B2333',
         marginBottom: 8
     },
     noDataSubtext: {
@@ -564,7 +564,7 @@ const styles = StyleSheet.create({
         bottom: 0,
         left: 0,
         right: 0,
-        backgroundColor: '#F1FFF3',
+        backgroundColor: '#F5F6FA',
         borderTopLeftRadius: 30,
         borderTopRightRadius: 30,
     },
@@ -597,19 +597,19 @@ const styles = StyleSheet.create({
     expenseValue: {
         fontSize: 20,
         fontWeight: '700',
-        color: '#304FFE',
+        color: '#6558F5',
         marginTop: 4,
     },
     incomeValue: {
         fontSize: 20,
         fontWeight: '700',
-        color: '#00D09E',
+        color: '#6558F5',
         marginTop: 4,
     },
     screenTitle: {
         fontSize: 22,
         fontWeight: 'bold',
-        color: '#052224',
+        color: '#1B2333',
         marginTop: 12,
         marginBottom: 12,
         marginLeft: 16,

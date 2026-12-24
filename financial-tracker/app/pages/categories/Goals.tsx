@@ -64,7 +64,7 @@ const GoalForm = ({ userId, onGoalAdded }: GoalFormProps) => {
     return (
         <View style={styles.formContainer}>
             <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-                <Ionicons name="arrow-back" size={24} color="#052224" />
+                <Ionicons name="arrow-back" size={24} color="#1B2333" />
                 <Text style={styles.backText}>Back</Text>
             </TouchableOpacity>
             <Text style={styles.formTitle}>Create Financial Goal</Text>
@@ -287,7 +287,7 @@ export default function GoalsPage() {
 
 
 const styles = StyleSheet.create({
-    container: { backgroundColor: '#F0FAF8', padding: 16, paddingBottom: 60, },
+    container: { backgroundColor: '#F5F6FA', padding: 16, paddingBottom: 60, },
     formContainer: {
         backgroundColor: '#fff',
         borderRadius: 10,
@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
         marginBottom: 20,
         elevation: 2,
     },
-    formTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 12, color: '#052224' },
+    formTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 12, color: '#1B2333' },
     input: {
         borderWidth: 1,
         borderColor: '#aaa',
@@ -305,7 +305,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#F9F9F9',
     },
     button: {
-        backgroundColor: '#00D09E',
+        backgroundColor: '#6558F5',
         padding: 12,
         borderRadius: 8,
         alignItems: 'center',
@@ -313,7 +313,7 @@ const styles = StyleSheet.create({
     },
     buttonText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
     listContainer: { flex: 1 },
-    listTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 10, color: '#052224' },
+    listTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 10, color: '#1B2333' },
     categorySection: { marginBottom: 16 },
     categoryTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 6, color: '#0984E3' },
     goalCard: {
@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
         marginBottom: 8,
         elevation: 1,
     },
-    goalTitle: { fontWeight: 'bold', fontSize: 15, marginBottom: 4, color: '#052224' },
+    goalTitle: { fontWeight: 'bold', fontSize: 15, marginBottom: 4, color: '#1B2333' },
     progressBarBackground: {
         width: '100%',
         height: 10,
@@ -341,9 +341,9 @@ const styles = StyleSheet.create({
     centered: { flex: 1, justifyContent: 'center', alignItems: 'center' },
     errorText: { color: 'red', fontSize: 16 },
     backButton: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
-    backText: { marginLeft: 8, fontSize: 16, color: '#052224' },
+    backText: { marginLeft: 8, fontSize: 16, color: '#1B2333' },
 
     scrollContent: { padding: 20, paddingBottom: 80, },
     emptyText: { textAlign: 'center', marginTop: 10, color: '#888', },
-    pageContainer: { flex: 1, backgroundColor: '#F0FAF8', },
+    pageContainer: { flex: 1, backgroundColor: '#F5F6FA', },
 });
